@@ -1,0 +1,32 @@
+{%extends 'base.html'%}
+{%block title%}Main Page{%endblock title%}
+{%block body%}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <h1 class="fw-bold text-muted p-1">FLoriEnse</h1>
+        <div class="d-flex">
+        <form>
+            <input class="rounded-pill" type="text" placeholder="search">
+            <button class="btn btn-primary ">Search</button>
+            <a href="{%url 'auth_logout'%}" class="btn btn-primary">Logout</a>
+        </form>
+        <h2 class="lead p-2">{{request.user}}</h2>
+        </div>
+    </div>
+</nav>
+<div class="container mt-2">
+    {%for detail in all_data%}
+    <div class="lead">
+        <a href="{%url 'update_data' detail.id %}">{{detail.title}}</a>
+        <form method="POST" action="{%url 'delete' detail.id %}">
+            {%csrf_token%}
+            <button class="btn btn-danger" type="submit">Delete</button>
+        </form>
+    </div>
+        
+    {%endfor%}
+</div>
+{%endblock body%}
+{%block footer%}
+    <a href="{%url 'create_expense'%}" class="btn btn-light rounded-circle">+ Create</a>
+{%endblock footer%}

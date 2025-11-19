@@ -1,0 +1,20 @@
+{%extends 'base.html'%}
+{%load static%}
+{% comment %} titile {% endcomment %}
+{%block title%}Home Page{%endblock title%}
+
+{% comment %} body {% endcomment %}
+{%block body%}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a href="#" class="navbar-brand">Home</a>
+        <div class="d-flex">
+        <a href="{% url 'auth_login'%}" class="btn btn-primary me-2">Login</a>
+         <a href="{% url 'register'%}" class="btn btn-primary">Register</a>
+        </div>
+    </div>
+</nav>
+<div id="bg_image">
+    <p class="lead text-light">Take control of your flower farm finances with this easy-to-use expense tracker 'FloriEnse' – save money, plan smarter, and watch your blooms grow!</p>
+</div>
+{%endblock body%}

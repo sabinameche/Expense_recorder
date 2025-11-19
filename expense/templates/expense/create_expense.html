@@ -1,0 +1,10 @@
+{%extends 'base.html'%}
+{%block title%}Create your expense{%endblock title%}
+{%block body%}
+    <h1 class="lead fw-bold">Track Your Expenses</h1>
+    <form method="POST" enctype='multipart/form-data'>
+        {%csrf_token%}
+        {{form}}
+        <button class="btn btn-primary mt-2" type="submit">Submit<button>
+    </form>
+{%endblock body%}

@@ -1,0 +1,10 @@
+{% extends 'base.html'%}
+{%block body%}
+<form method="POST" enctype="multipart/form">
+    {%csrf_token%}
+    {{form}}
+    <button class ="btn btn-primary mt-2" type="submit">Submit</button>
+</form>
+
+{%endblock body%}
+
